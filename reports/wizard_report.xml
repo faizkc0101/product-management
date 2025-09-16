@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="courses_report" model="ir.actions.report">
+        <field name='name'>openacademy.course
+        </field>
+        <field name='model'>find.course.wizard</field>
+        <field name='report_type'>qweb-pdf</field>
+        <field name='report_name'>product_management.courses_report_card_id</field>
+        <field name='report_file'>product_management.courses_report_card_id</field>
+
+    </record>
+    <template id="courses_report_card_id">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <t class="page">
+                    <div class="oe-structure">
+                        <div class="row">
+                            <div class="col-xs-8">
+                                <html>
+                                    <body>
+                                        <table class="table">
+                                            <tr>
+                                                <th>Course Name</th>
+                                                <th>Start Date</th>
+                                                <th>End Date</th>
+                                                <th>Total Attendees</th>
+                                            </tr>
+                                            <t t-foreach="docs" t-as="o">
+                                                <tr class="text-center">
+                                                    <td>
+                                                        <span t-field="o.id"/>
+                                                    </td>
+<!--                                                    <td>-->
+<!--                                                        <span t-field="o.start_date"/>-->
+<!--                                                    </td>-->
+<!--                                                    <td>-->
+<!--                                                        <span t-field="o.end_date"/>-->
+<!--                                                    </td>-->
+<!--                                                    <td>-->
+<!--                                                        <span t-field="o.total_attendees"/>-->
+<!--                                                    </td>-->
+                                                </tr>
+                                            </t>
+                                        </table>
+                                    </body>
+                                </html>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+
+</odoo>

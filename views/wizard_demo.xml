@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="projet_edit_view_form" model="ir.ui.view">
+        <field name='name'>projet.edit.form.view</field>
+        <field name='model'>find.course.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                     <field name="customer_ids" widget="many2many_tags"/>
+                <field name="product_ids" widget="many2many_tags"/>
+
+                </group>
+                <field name="customer_ids" widget="many2many_tags"/>
+                <field name="product_ids" widget="many2many_tags"/>
+                <footer>
+                    <button name="print_pdf" type="object" string="export PDF" class="btn btn-primary"/>
+                    <button string="Cancel" class="btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_wizard_demo" model="ir.actions.act_window">
+        <field name="name">action.wizard.demo</field>
+        <field name="res_model">find.course.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+
+    <!-- -&#45;&#45;-->
+    <!-- views / report_wizard_view.xml -->
+
+
+    <!-- report / report_pdf_template.xml -->
+    <template
+            id="report_template_pdf">
+        <t t-call="web.basic_layout">
+            <div
+                    class="page">
+                <h2>Sales
+                    Report
+                </h2>
+                <table
+                        class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Order</th>
+                            <th>Customer</th>
+                            <th>Product</th>
+                            <th>Qty</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t
+                                t-foreach="records"
+                                t-as="rec">
+                            <tr>
+
+                                <td>
+                                    <t
+                                            t-esc="rec['customer']"/>
+                                </td>
+
+
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <report
+            id="action_report_pdf_wizard"
+            model="report.wizard"
+            string="Sales Report PDF"
+            report_type="qweb-pdf"
+            name="product_management.report_template_pdf"
+            file="product_management.report_template_pdf"
+            print_report_name="'Sales_Report'"/>
+
+     <record id="action_report_pdf_wizard" model="ir.actions.report">
+       <field name="name">My action report pdf wizard</field>
+       <field name="model">find.course.wizard</field>
+       <field name="report_type">qweb-pdf</field>
+       <field name="report_name">product_management.report_template_pdf</field>
+       <field name="report_file">product_management.report_template_pdf</field>
+       <field name="print_report_name">'Name'</field>
+
+   </record>
+
+</odoo>
+

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+
+<odoo>
+    <menuitem id="customer_menu_root" name="product_product "/>
+
+
+    <menuitem id="customer_manu_sub" name="customer" parent="customer_menu_root" action="customer_view_action"/>
+    <menuitem id="inherit_menu_product" name="product" parent="customer_menu_root"
+              action="sale.product_template_action"/>
+    <menuitem id="inherit_menu_sale_order" name="sale order" parent="customer_menu_root"
+              action="sale.action_quotations_with_onboarding"/>
+    <menuitem id="inherit_menu_product_tags" name="tag" parent="customer_menu_root"
+              action="product.product_tag_action"/>
+
+      <menuitem id="inherit_menu_demo_product_wizard" name="wizard" parent="customer_menu_root"
+              action="action_wizard_demo"/>
+</odoo>
+
